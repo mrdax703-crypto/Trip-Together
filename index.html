@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRIP TOGETHER — Don't Travel Alone, Find Your Travel Tribe!</title>
+  <meta name="description" content="TRIP TOGETHER is a modern travel buddy finder platform where travelers connect, discover compatible companions, join group trips, and plan adventures together." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Navigation Header -->
+  <header id="navbar" class="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand" data-nav-home>
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="url(#brandGrad)" />
+            <path d="M18 7C13.58 7 10 10.58 10 15C10 21 18 29 18 29C18 29 26 21 26 15C26 10.58 22.42 7 18 7Z" stroke="white" stroke-width="2.2" stroke-linejoin="round" />
+            <circle cx="18" cy="15" r="3.2" fill="#F97316" stroke="white" stroke-width="1.5" />
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0EA5E9" />
+                <stop offset="1" stop-color="#0F172A" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">TRIP TOGETHER</span>
+          <span class="brand-sub">Find Your Travel Tribe</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#how-it-works" class="nav-link" data-section="how-it-works">How It Works</a>
+        <a href="#find-buddies" class="nav-link" data-section="find-buddies">Find Buddies</a>
+        <a href="#explore-trips" class="nav-link" data-section="explore-trips">Explore Trips</a>
+        <a href="#group-chat" class="nav-link" data-section="group-chat">Group Chat</a>
+        <a href="#create-trip" class="nav-link" data-section="create-trip">Create Trip</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions" id="nav-actions">
+        <!-- Populated dynamically by JS based on auth state -->
+      </div>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="mobile-drawer-links">
+        <a href="#home" class="mobile-nav-link">Home</a>
+        <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+        <a href="#find-buddies" class="mobile-nav-link">Find Travel Buddies</a>
+        <a href="#explore-trips" class="mobile-nav-link">Explore Trips</a>
+        <a href="#group-chat" class="mobile-nav-link">Group Chat</a>
+        <a href="#create-trip" class="mobile-nav-link">Create a Trip</a>
+        <a href="#about" class="mobile-nav-link">About Us</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+      </div>
+      <div class="mobile-drawer-auth" id="mobile-drawer-auth"></div>
+    </div>
+  </header>
+
+  <!-- Main Landing View -->
+  <main id="main-view">
+    <!-- 2. Homepage / Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-bg">
+        <img src="assets/images/hero-travel.jpg" alt="Travelers overlooking alpine lake and mountains at golden hour" class="hero-bg-img" />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-badge reveal">
+          <span class="pulse-dot"></span>
+          <span>Don't Travel Alone, Find Your Travel Tribe!</span>
+        </div>
+
+        <h1 class="hero-title reveal">
+          Find Your Travel Buddy.<br />
+          <span class="text-gradient">Explore the World Together.</span>
+        </h1>
+
+        <p class="hero-subtitle reveal">
+          Meet like-minded travelers, discover amazing destinations, create unforgettable memories, and plan your next adventure together.
+        </p>
+
+        <div class="hero-ctas reveal">
+          <a href="#find-buddies" class="btn btn-primary btn-lg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Find Travel Buddies
+          </a>
+          <a href="#explore-trips" class="btn btn-glass btn-lg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            Explore Trips
+          </a>
+        </div>
+
+        <!-- Hero Search Bar -->
+        <form id="hero-search-form" class="hero-search reveal" autocomplete="off">
+          <div class="hero-search-field">
+            <label for="hero-dest">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Destination
+            </label>
+            <input type="text" id="hero-dest" placeholder="Where do you want to go? (e.g. Bali, Ladakh)" list="dest-suggestions" />
+            <datalist id="dest-suggestions">
+              <option value="Ladakh, India"></option>
+              <option value="Bali, Indonesia"></option>
+              <option value="Santorini, Greece"></option>
+              <option value="Pacific Coast, USA"></option>
+              <option value="Coorg, India"></option>
+              <option value="Swiss Alps, Switzerland"></option>
+              <option value="Kyoto, Japan"></option>
+              <option value="Goa, India"></option>
+            </datalist>
+          </div>
+
+          <div class="hero-search-divider"></div>
+
+          <div class="hero-search-field">
+            <label for="hero-date">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Travel Date
+            </label>
+            <input type="month" id="hero-date" />
+          </div>
+
+          <div class="hero-search-divider"></div>
+
+          <div class="hero-search-field">
+            <label for="hero-budget">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Max Budget
+            </label>
+            <select id="hero-budget">
+              <option value="">Any Budget</option>
+              <option value="500">Under ₹500</option>
+              <option value="1000">Up to ₹1,000</option>
+              <option value="1800">Up to ₹1,800</option>
+              <option value="3000">Up to ₹3,000</option>
+            </select>
+          </div>
+
+          <div class="hero-search-field hero-search-target">
+            <label for="hero-search-type">Looking For</label>
+            <select id="hero-search-type">
+              <option value="trips">Trips &amp; Groups</option>
+              <option value="buddies">Travel Buddies</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-accent hero-search-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Search
+          </button>
+        </form>
+
+        <!-- Hero Trust Stats -->
+        <div class="hero-stats reveal">
+          <div class="hero-stat">
+            <strong>12,400+</strong>
+            <span>Active Travelers</span>
+          </div>
+          <div class="hero-stat">
+            <strong>3,280+</strong>
+            <span>Group Trips Planned</span>
+          </div>
+          <div class="hero-stat">
+            <strong>85+</strong>
+            <span>Countries Explored</span>
+          </div>
+          <div class="hero-stat">
+            <strong>4.9 ★</strong>
+            <span>Tribe Satisfaction</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. How It Works Section -->
+    <section id="how-it-works" class="section section-light">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Simple 4-Step Journey</span>
+          <h2 class="section-title">How TRIP TOGETHER Works</h2>
+          <p class="section-desc">Go from solo daydreaming to boarding with your trusted travel tribe in minutes.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <div class="step-num">01</div>
+            <div class="step-icon step-icon-sky">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3>Create Your Profile</h3>
+            <p>Register and share your travel interests, preferred destinations, travel pace, and budget comfort zone.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-num">02</div>
+            <div class="step-icon step-icon-navy">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8a3 3 0 0 0-3 3"/></svg>
+            </div>
+            <h3>Discover Travelers</h3>
+            <p>Find people with similar destinations, matching travel dates, aligned budgets, and shared passions.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-num">03</div>
+            <div class="step-icon step-icon-orange">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>Connect &amp; Chat</h3>
+            <p>Break the ice, connect with companions, and collaborate inside dedicated trip group chats in real time.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-num">04</div>
+            <div class="step-icon step-icon-sky">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+            </div>
+            <h3>Plan Your Trip</h3>
+            <p>Create or join trips, split accommodation and transport costs, finalize itineraries, and travel together.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Find Travel Buddies Section -->
+    <section id="find-buddies" class="section section-surface">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="section-eyebrow">Verified Community</span>
+            <h2 class="section-title">Find Travel Buddies</h2>
+            <p class="section-desc">Connect with verified explorers looking for companions on upcoming adventures.</p>
+          </div>
+          <div class="results-counter" id="buddy-results-count">Showing 8 travelers</div>
+        </div>
+
+        <!-- Buddy Filters -->
+        <div class="filter-panel reveal">
+          <div class="filter-grid">
+            <div class="filter-group">
+              <label for="buddy-filter-dest">Destination or Name</label>
+              <input type="text" id="buddy-filter-dest" placeholder="Search Bali, Ladakh, Alps..." />
+            </div>
+            <div class="filter-group">
+              <label for="buddy-filter-date">Travel Month</label>
+              <select id="buddy-filter-date">
+                <option value="">Any Month</option>
+                <option value="2027-01">January 2027</option>
+                <option value="2027-02">February 2027</option>
+                <option value="2027-03">March 2027</option>
+                <option value="2027-04">April 2027</option>
+                <option value="2027-05">May 2027</option>
+                <option value="2027-06">June 2027</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="buddy-filter-budget">Max Budget (₹)</label>
+              <select id="buddy-filter-budget">
+                <option value="">Any Budget</option>
+                <option value="600">Up to ₹600</option>
+                <option value="1200">Up to ₹1,200</option>
+                <option value="2000">Up to ₹2,000</option>
+                <option value="3500">Up to ₹3,500</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="buddy-filter-interest">Travel Interest</label>
+              <select id="buddy-filter-interest">
+                <option value="">All Interests</option>
+                <option value="Mountains">Mountains</option>
+                <option value="Beaches">Beaches</option>
+                <option value="Road Trips">Road Trips</option>
+                <option value="Photography">Photography</option>
+                <option value="Adventure">Adventure</option>
+                <option value="Food & Culture">Food &amp; Culture</option>
+                <option value="Backpacking">Backpacking</option>
+                <option value="Wellness">Wellness</option>
+              </select>
+            </div>
+            <div class="filter-actions">
+              <button type="button" id="buddy-reset-filters" class="btn btn-outline-sm">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="buddies-grid" class="cards-grid buddies-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Explore Trips Section -->
+    <section id="explore-trips" class="section section-light">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="section-eyebrow">Curated &amp; Community-Led</span>
+            <h2 class="section-title">Explore Upcoming Trips</h2>
+            <p class="section-desc">Join open group itineraries hosted by fellow travelers or reserve the last spot.</p>
+          </div>
+          <a href="#create-trip" class="btn btn-primary btn-sm">+ Host Your Own Trip</a>
+        </div>
+
+        <!-- Category Pills & Search -->
+        <div class="trips-toolbar reveal">
+          <div class="category-pills" id="trip-category-pills" role="tablist" aria-label="Trip categories">
+            <button type="button" class="pill active" data-category="All">All Trips</button>
+            <button type="button" class="pill" data-category="Adventure">Adventure</button>
+            <button type="button" class="pill" data-category="Beach">Beach</button>
+            <button type="button" class="pill" data-category="Mountains">Mountains</button>
+            <button type="button" class="pill" data-category="Solo Travel">Solo Travel</button>
+            <button type="button" class="pill" data-category="Weekend Trips">Weekend Trips</button>
+          </div>
+
+          <div class="trips-toolbar-right">
+            <input type="text" id="trip-filter-search" class="toolbar-input" placeholder="Filter by destination..." />
+            <select id="trip-filter-budget" class="toolbar-select" aria-label="Filter trips by budget">
+              <option value="">Any Budget</option>
+              <option value="500">Under ₹500</option>
+              <option value="1000">Under ₹1,000</option>
+              <option value="1800">Under ₹1,800</option>
+              <option value="3000">Under ₹3,000</option>
+            </select>
+            <select id="trip-sort" class="toolbar-select" aria-label="Sort trips">
+              <option value="featured">Sort: Featured</option>
+              <option value="budget-asc">Budget: Low to High</option>
+              <option value="date-asc">Departure: Soonest</option>
+              <option value="spots">Most Open Spots</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="trips-grid" class="cards-grid trips-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Group Chat Section -->
+    <section id="group-chat" class="section section-navy">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="section-eyebrow eyebrow-light">Real-Time Collaboration</span>
+            <h2 class="section-title text-white">Trip Group Chat Studio</h2>
+            <p class="section-desc text-muted-light">Coordinate flights, split stays, share daily itineraries, and get to know your group before takeoff.</p>
+          </div>
+          <button type="button" id="open-new-chat-modal" class="btn btn-accent btn-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Create Group Chat
+          </button>
+        </div>
+
+        <div class="chat-workspace reveal" id="chat-workspace">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Create a Trip Section -->
+    <section id="create-trip" class="section section-surface">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Lead the Adventure</span>
+          <h2 class="section-title">Create a New Trip</h2>
+          <p class="section-desc">Publish your itinerary, set your budget target, and let compatible travelers join your group.</p>
+        </div>
+
+        <div class="create-trip-layout">
+          <form id="create-trip-form" class="create-trip-form reveal" novalidate>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="trip-title">Trip Title *</label>
+                <input type="text" id="trip-title" required placeholder="e.g. Ladakh High-Pass Bike &amp; Stargazing Expedition" />
+              </div>
+              <div class="form-field">
+                <label for="trip-category">Travel Category *</label>
+                <select id="trip-category" required>
+                  <option value="Adventure">Adventure</option>
+                  <option value="Mountains">Mountains</option>
+                  <option value="Beach">Beach</option>
+                  <option value="Solo Travel">Solo Travel</option>
+                  <option value="Weekend Trips">Weekend Trips</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="trip-destination">Destination *</label>
+                <input type="text" id="trip-destination" required placeholder="e.g. Leh &amp; Nubra Valley, Ladakh" />
+              </div>
+              <div class="form-field">
+                <label for="trip-start-location">Starting Location *</label>
+                <input type="text" id="trip-start-location" required placeholder="e.g. New Delhi, India" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="trip-depart-date">Departure Date *</label>
+                <input type="date" id="trip-depart-date" required />
+              </div>
+              <div class="form-field">
+                <label for="trip-return-date">Return Date *</label>
+                <input type="date" id="trip-return-date" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="trip-budget">Estimated Budget per Person (₹) *</label>
+                <input type="number" id="trip-budget" min="50" max="20000" required placeholder="e.g. 680" />
+              </div>
+              <div class="form-field">
+                <label for="trip-max-travelers">Maximum Number of Travelers *</label>
+                <input type="number" id="trip-max-travelers" min="2" max="20" value="6" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>Cover Photography</label>
+              <div class="cover-picker" id="trip-cover-picker">
+                <label class="cover-option">
+                  <input type="radio" name="trip-cover" value="assets/images/trip-mountains.jpg" checked />
+                  <img src="assets/images/trip-mountains.jpg" alt="Mountain cover" />
+                  <span>Mountains</span>
+                </label>
+                <label class="cover-option">
+                  <input type="radio" name="trip-cover" value="assets/images/trip-beach.jpg" />
+                  <img src="assets/images/trip-beach.jpg" alt="Beach cover" />
+                  <span>Beach</span>
+                </label>
+                <label class="cover-option">
+                  <input type="radio" name="trip-cover" value="assets/images/trip-roadtrip.jpg" />
+                  <img src="assets/images/trip-roadtrip.jpg" alt="Road trip cover" />
+                  <span>Road Trip</span>
+                </label>
+                <label class="cover-option">
+                  <input type="radio" name="trip-cover" value="assets/images/trip-forest.jpg" />
+                  <img src="assets/images/trip-forest.jpg" alt="Forest cover" />
+                  <span>Forest</span>
+                </label>
+                <label class="cover-option">
+                  <input type="radio" name="trip-cover" value="assets/images/trip-destination.jpg" />
+                  <img src="assets/images/trip-destination.jpg" alt="Coastal city cover" />
+                  <span>Destination</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="trip-description">Trip Description &amp; Vibe *</label>
+              <textarea id="trip-description" rows="4" required placeholder="Describe the itinerary highlights, pace, stay style (hostels/boutique), and ideal travel buddy vibe..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-full">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+              Create Trip &amp; Open Group Chat
+            </button>
+          </form>
+
+          <!-- Live Preview Card -->
+          <aside class="create-trip-preview reveal">
+            <div class="preview-label">Live Trip Card Preview</div>
+            <div id="live-trip-preview">
+              <!-- Dynamically updated by JS -->
+            </div>
+            <div class="preview-tips">
+              <h4>Tips for Great Group Trips</h4>
+              <ul>
+                <li>Set a realistic per-person budget range covering stays &amp; local transport.</li>
+                <li>Keep group sizes between 4–8 travelers for effortless coordination.</li>
+                <li>Once published, a dedicated Group Chat opens automatically.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. About Us Section -->
+    <section id="about" class="section section-light">
+      <div class="container about-grid">
+        <div class="about-visuals reveal">
+          <div class="about-img-main">
+            <img src="assets/images/trip-destination.jpg" alt="Coastal destination overlooking deep blue sea" />
+          </div>
+          <div class="about-img-float">
+            <img src="assets/images/trip-forest.jpg" alt="Lush misty forest suspension bridge" />
+          </div>
+          <div class="about-badge-card">
+            <strong>94%</strong>
+            <span>Travelers say they made lifelong friends on their very first group trip</span>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <span class="section-eyebrow">Our Story &amp; Mission</span>
+          <h2 class="section-title">Turning Solo Strangers into Lifelong Travel Companions</h2>
+          <p class="about-lead">
+            Millions of people postpone dream adventures simply because friends are busy or budgets feel steep alone. <strong>TRIP TOGETHER</strong> bridges that gap by matching verified travelers who share your destination bucket list, travel rhythm, and budget.
+          </p>
+          <p class="about-body">
+            Instead of random message boards, our platform combines interest-based traveler discovery, transparent trip listings, and built-in group chat planning—making every journey safer, more affordable, and infinitely more memorable.
+          </p>
+
+          <div class="about-pillars">
+            <div class="pillar">
+              <div class="pillar-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <div>
+                <h4>Verified Trust &amp; Safety</h4>
+                <p>Detailed traveler profiles, interest alignment, and transparent group hosts before you commit.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+              </div>
+              <div>
+                <h4>Smart Shared Affordability</h4>
+                <p>Split villas, camper vans, local guides, and excursions cleanly with your trip tribe.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div>
+                <h4>Collaborative Group Planning</h4>
+                <p>Plan schedules, stays, and shared budgets together inside one unified trip workspace.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Contact Section -->
+    <section id="contact" class="section section-surface">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-info reveal">
+            <span class="section-eyebrow">Get In Touch</span>
+            <h2 class="section-title">We'd Love to Hear From You</h2>
+            <p class="section-desc">
+              Have questions about hosting a community trip, safety verification, partnerships, or feedback? Reach out to the TRIP TOGETHER team anytime.
+            </p>
+
+            <div class="contact-cards">
+              <div class="contact-card-item">
+                <div class="contact-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div>
+                  <strong>Email Support</strong>
+                  <span>hello@triptogether.travel</span>
+                </div>
+              </div>
+              <div class="contact-card-item">
+                <div class="contact-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <strong>Community Hub</strong>
+                  <span>Bengaluru &amp; Remote Worldwide</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-block">
+              <span class="social-label">Follow Our Adventures</span>
+              <div class="social-icons">
+                <a href="#contact" class="social-btn" aria-label="Instagram" data-social="Instagram">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+                <a href="#contact" class="social-btn" aria-label="X / Twitter" data-social="X (Twitter)">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4L4 20"/></svg>
+                </a>
+                <a href="#contact" class="social-btn" aria-label="YouTube" data-social="YouTube">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                </a>
+                <a href="#contact" class="social-btn" aria-label="LinkedIn" data-social="LinkedIn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form reveal" novalidate>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="contact-name">Your Name *</label>
+                <input type="text" id="contact-name" required placeholder="Alex Morgan" />
+              </div>
+              <div class="form-field">
+                <label for="contact-email">Email Address *</label>
+                <input type="email" id="contact-email" required placeholder="alex@example.com" />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="contact-subject">Subject *</label>
+              <input type="text" id="contact-subject" required placeholder="Partnership, Support, or Trip Question" />
+            </div>
+            <div class="form-field">
+              <label for="contact-message">Message *</label>
+              <textarea id="contact-message" rows="4" required placeholder="Tell us how we can help you plan your next adventure..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-full">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. User Dashboard View (Shown when user opens Dashboard) -->
+  <section id="dashboard-view" class="dashboard-view hidden" aria-label="User Dashboard">
+    <!-- Rendered dynamically by JS -->
+  </section>
+
+  <!-- 12. Footer -->
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#home" class="brand footer-brand" data-nav-home>
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                <rect width="36" height="36" rx="10" fill="url(#footerGrad)" />
+                <path d="M18 7C13.58 7 10 10.58 10 15C10 21 18 29 18 29C18 29 26 21 26 15C26 10.58 22.42 7 18 7Z" stroke="white" stroke-width="2.2" stroke-linejoin="round" />
+                <circle cx="18" cy="15" r="3.2" fill="#F97316" stroke="white" stroke-width="1.5" />
+                <defs>
+                  <linearGradient id="footerGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="1" stop-color="#0284C7" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name text-white">TRIP TOGETHER</span>
+              <span class="brand-sub">Don't Travel Alone, Find Your Travel Tribe!</span>
+            </span>
+          </a>
+          <p class="footer-desc">
+            A global social travel companion platform built to help curious explorers discover compatible buddies, split costs, and share unforgettable journeys.
+          </p>
+          <div class="social-icons footer-socials">
+            <a href="#contact" class="social-btn social-btn-dark" aria-label="Instagram" data-social="Instagram">IG</a>
+            <a href="#contact" class="social-btn social-btn-dark" aria-label="X" data-social="X">X</a>
+            <a href="#contact" class="social-btn social-btn-dark" aria-label="YouTube" data-social="YouTube">YT</a>
+            <a href="#contact" class="social-btn social-btn-dark" aria-label="LinkedIn" data-social="LinkedIn">IN</a>
+          </div>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Quick Navigation</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#find-buddies">Find Travel Buddies</a></li>
+            <li><a href="#explore-trips">Explore Trips</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="#group-chat">Group Chat Studio</a></li>
+            <li><a href="#create-trip">Create a Trip</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact Support</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Legal &amp; Trust</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" data-legal="privacy">Privacy Policy</button></li>
+            <li><button type="button" class="footer-link-btn" data-legal="terms">Terms &amp; Conditions</button></li>
+            <li><button type="button" class="footer-link-btn" data-legal="safety">Community Safety Guidelines</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 TRIP TOGETHER. All rights reserved. Built with passion for modern group travel.</p>
+        <p class="footer-tagline">Don't Travel Alone, Find Your Travel Tribe!</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Reusable Modal Container -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-content" class="modal-card">
+      <!-- Dynamic Modal Content -->
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
